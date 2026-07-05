@@ -123,3 +123,8 @@ Everything is fictional. There is zero PII or client data in this repository.
 
 *Produced by **DataMind Consulting** — Power BI, ML, and automation. All data shown is
 synthetic Northwind demo data.*
+
+---
+
+<sub>Built by **Ronald K. "Kenny" Bush** — Founder & Principal, DataMind Consulting ·
+SDVOSB / U.S. Navy Veteran · [datamindbi.com](https://datamindbi.com)</sub>
