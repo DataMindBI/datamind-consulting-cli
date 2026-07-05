@@ -1,0 +1,56 @@
+---
+title: "DataMind Consulting — Invoice"
+date: today
+format:
+  html:
+    theme: none
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+```{=html}
+<style>
+body { font-family: "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+       max-width: 720px; margin: 2rem auto; color: #1a1a1a; line-height: 1.55; padding: 0 1rem; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; border-bottom: 2px solid #2c6fbf; padding-bottom: .3rem; }
+h3 { font-size: 1.05rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+th { background: #f4f6f8; }
+td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
+em { color: #666; }
+</style>
+```
+
+```{python}
+#| label: load
+#| output: asis
+import os
+from pathlib import Path
+
+# Which draft to render? Either an explicit path (INVOICE_NOTE) or the newest
+# draft produced by `python -m src.invoice_draft` into the repo's out/ folder.
+# All drafts are synthetic Northwind demo invoices — no real client data.
+REPO = Path.cwd()
+OUT_DIR = Path(os.environ.get("INVOICE_OUT", REPO.parent / "out"))
+
+sel = os.environ.get("INVOICE_NOTE")
+if sel:
+    note = Path(sel)
+else:
+    drafts = sorted(OUT_DIR.glob("inv-*.md"), key=lambda f: f.stat().st_mtime)
+    note = drafts[-1] if drafts else None
+
+if note is None or not note.exists():
+    print("**No draft invoice found.** Run `python -m src.invoice_draft ...` first.")
+else:
+    # The draft note is already Markdown (front matter + a line-items table);
+    # strip the YAML front matter and emit the body verbatim.
+    text = note.read_text(encoding="utf-8")
+    body = text.split("---", 2)[2] if text.startswith("---") else text
+    print(body)
+    print("\n*Draft — not sent. A human reviews and sends after approval.*")
+```

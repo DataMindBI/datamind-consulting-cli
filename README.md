@@ -1,0 +1,125 @@
+# DataMind Consulting CLI
+
+> Governed, tested Python automation for the consulting back office — hours rollups,
+> invoice drafting, and revenue exports, with a data-governance guard baked in.
+
+A small, production-shaped toolkit that takes a time ledger and turns it into the
+three things a consulting practice actually needs: **who owes what hours where**, a
+**draft invoice** priced at contract rate, and a **clean revenue export**. Every
+artifact is derived (never hand-typed), every calculation is unit-tested, and every
+generated document passes a masking guard before it is written to disk.
+
+All data in this repository is **100% synthetic** — a fictional "Northwind Property
+Group" universe generated with `faker` on a fixed seed. No real client, person, rate,
+or figure appears anywhere.
+
+---
+
+## What this shows
+
+- **Tested back-office automation** — pure, deterministic functions with a green
+  `pytest` suite; the CLIs are thin wrappers around testable logic.
+- **Data governance as a first-class feature** — a standalone masking guard
+  (`src/masking.py`) that refuses to emit any text containing an SSN/EIN/routing/card
+  pattern. It is wired into the invoice writer, not just documented.
+- **Draft-only by design** — the invoice tool writes a local *draft* and stops. It
+  never sends, emails, or transmits. That boundary is deliberate.
+- **A reproducible reporting pipeline** — a Quarto template renders a draft into a
+  polished, self-contained HTML invoice.
+
+## Features
+
+| Tool | What it does |
+|------|--------------|
+| `src/hours_rollup.py` | Rolls the ledger up by client: total, billable, and *unbilled* hours (billable work with no invoice yet). |
+| `src/invoice_draft.py` | Builds a draft invoice from unbilled billable rows for one client in a period, priced at the client's contract rate. Draft-only. |
+| `src/revenue_export.py` | Emits a flat `revenue_export.csv`; only invoiced rows are priced, so it never overstates recognized revenue. |
+| `src/masking.py` | The governance guard: `assert_clean(text)` raises on any 🔴 pattern. |
+| `reports/invoice.qmd` | Quarto template that renders a draft into HTML. |
+
+## Quickstart
+
+```bash
+# 1. install (editable) with dev extras
+python -m pip install -e ".[dev]"
+
+# 2. see hours rolled up by client (synthetic data ships in data/)
+python -m src.hours_rollup
+
+# 3. draft an invoice from unbilled hours — writes to out/ (git-ignored)
+python -m src.invoice_draft --client acme-robotics \
+    --period-start 2026-01-01 --period-end 2026-01-31
+
+# 4. export the revenue CSV
+python -m src.revenue_export --out out/revenue_export.csv
+```
+
+Example rollup:
+
+```
+| Client                  | Hours | Billable | Unbilled | Last logged |
+|-------------------------|------:|---------:|---------:|-------------|
+| Acme Robotics           |    37 |       35 |     15.5 | 2026-01-27  |
+| Blue Harbor Logistics   |    34 |     31.5 |       15 | 2026-02-03  |
+| Vela Media              |  26.5 |       25 |       25 | 2026-02-24  |
+| Northstar Manufacturing |    29 |       27 |       27 | 2026-02-25  |
+| **Total**               | 126.5 |    118.5 |     82.5 | 2026-02-25  |
+```
+
+## Data governance
+
+The headline control is `src/masking.py` — a small, dependency-free module that
+encodes one rule: **publish nothing that fails masking.**
+
+```python
+from src.masking import assert_clean
+
+assert_clean("Total due: $4,250.00")       # ok - returns the text unchanged
+assert_clean("SSN NNN-NN-NNNN on file")    # an SSN-shaped value raises ValueError
+```
+
+`RED_PATTERNS` covers dashed and bare SSNs, dashed EINs, 9-digit routing numbers, and
+13–19 digit card/account runs (with space/dash separators). The patterns intentionally
+err toward caution — a few false positives beat one leaked identifier. `assert_clean`
+is called inside `invoice_draft` before any draft is written, so a document that would
+contain a sensitive value is never produced in the first place. This is the same
+governance posture DataMind applies to every client deliverable.
+
+## Testing
+
+```bash
+python -m pytest -q
+```
+
+The suite covers the rollup totals, invoice rate/line math and selection rules, the
+revenue derivation, and the masking guard (including that `assert_clean` blocks a
+canonical SSN-shaped value and passes clean text). **The suite is green.**
+
+## Reporting pipeline
+
+`reports/` holds a Quarto invoice template. After drafting an invoice, render it:
+
+```powershell
+pwsh reports/render.ps1
+```
+
+Rendered `*.html` is git-ignored. See `reports/README.md` for setup.
+
+<!-- SCREENSHOT PLACEHOLDER: add a rendered sample invoice image here, e.g.
+     ![Sample rendered invoice](reports/sample-invoice.png) -->
+
+## Data
+
+Synthetic data lives in `data/`:
+
+- `clients.yaml` — consulting clients (slug → display name + bill rate).
+- `hours_log.csv` — the time ledger the CLIs read.
+- `dim_*.csv` / `fact_*.csv` — a synthetic property star schema (Northwind universe),
+  generated by a fixed-seed `faker` seeder for reproducibility.
+
+Everything is fictional. There is zero PII or client data in this repository.
+
+---
+
+*Produced by **DataMind Consulting** — Power BI, ML, and automation. All data shown is
+synthetic Northwind demo data.*

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datamind-consulting-cli"
+version = "0.1.0"
+description = "Governed, tested consulting back-office automation over synthetic data."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "DataMind Consulting" }]
+dependencies = [
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "faker",
+]
+
+[project.scripts]
+hours-rollup = "src.hours_rollup:main"
+invoice-draft = "src.invoice_draft:main"
+revenue-export = "src.revenue_export:main"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
