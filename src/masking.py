@@ -24,8 +24,9 @@ import re
 RED_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("SSN (dashed)", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
     ("EIN (dashed)", re.compile(r"\b\d{2}-\d{7}\b")),
-    # A bare 9-digit run covers an undashed SSN and a US bank routing number.
-    ("SSN/routing (9 digits)", re.compile(r"\b\d{9}\b")),
+    # A bare run of 9+ digits covers an undashed SSN, a US bank routing number,
+    # and longer bank account numbers (10-12+ digits) — anything 9 or longer.
+    ("SSN/routing/account (9+ digits)", re.compile(r"\b\d{9,}\b")),
     # 13–19 digits with optional single space/dash separators: cards & long accounts.
     ("card/account", re.compile(r"\b\d(?:[ -]?\d){12,18}\b")),
 ]

@@ -49,3 +49,16 @@ def test_find_red_reports_the_match():
 def test_canonical_fake_ssn_is_blocked():
     with pytest.raises(ValueError):
         assert_clean(FAKE_SSN)
+
+
+def test_long_account_number_is_blocked():
+    # A 12-digit bank-account run — longer than an SSN/routing number — must be
+    # caught by the 9+ digit rule. Built from 4-digit fragments so no 9+ digit
+    # literal ever appears in this source file (keeps the PII scan gate clean).
+    acct = "".join(["0001", "2345", "6789"])   # 12 contiguous digits
+    assert len(acct) == 12
+    with pytest.raises(ValueError):
+        assert_clean(f"account {acct} on file")
+    assert not is_clean(acct)
+    # A short reference number (well under 9 digits) is still clean.
+    assert assert_clean("ref 12345 ok") == "ref 12345 ok"

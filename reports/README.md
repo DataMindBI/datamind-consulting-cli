@@ -12,7 +12,6 @@ numbers the CLI computed.
 |------|-----------|
 | `invoice.qmd` | Invoice template. Reads the newest `inv-*.md` draft from `../out/` (or an explicit `INVOICE_NOTE`) and renders it to `theme: none`, `embed-resources: true` HTML. |
 | `render.ps1` | One-command renderer for every `.qmd` in this folder. |
-| `no-web-font.scss` | Optional SCSS include that disables a theme's web-font fetch, keeping renders fully offline/deterministic. |
 | `*.html` | Rendered output — **git-ignored**, regenerate any time. |
 
 ## How to render

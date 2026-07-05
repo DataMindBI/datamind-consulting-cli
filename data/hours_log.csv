@@ -1,27 +1,26 @@
 date,client,engagement,activity,hours,billable,invoice
-2026-01-06,acme-robotics,Power BI Rollout,Discovery workshop and data source inventory,6.0,yes,INV-2026-001
-2026-01-08,acme-robotics,Power BI Rollout,Semantic model design and star schema build,7.5,yes,INV-2026-001
-2026-01-13,acme-robotics,Power BI Rollout,DAX measure library and testing,6.0,yes,INV-2026-001
-2026-01-15,acme-robotics,Power BI Rollout,Internal QA and documentation,2.0,no,
-2026-01-20,acme-robotics,Power BI Rollout,Executive dashboard build,8.0,yes,
-2026-01-22,acme-robotics,Power BI Rollout,Row-level security configuration,4.5,yes,
-2026-01-27,acme-robotics,Power BI Rollout,Stakeholder review and revisions,3.0,yes,
-2026-01-09,blue-harbor,Logistics Analytics,Requirements gathering session,4.0,yes,INV-2026-002
-2026-01-14,blue-harbor,Logistics Analytics,ETL pipeline design for shipment data,7.0,yes,INV-2026-002
-2026-01-16,blue-harbor,Logistics Analytics,Data quality checks and reconciliation,5.5,yes,INV-2026-002
-2026-01-21,blue-harbor,Logistics Analytics,On-time-delivery KPI modeling,6.0,yes,
-2026-01-23,blue-harbor,Logistics Analytics,Carrier scorecard report build,5.0,yes,
-2026-01-28,blue-harbor,Logistics Analytics,Team knowledge-transfer session,2.5,no,
-2026-02-03,blue-harbor,Logistics Analytics,Rolling-12 trend measures,4.0,yes,
-2026-02-05,vela-media,Marketing Data Warehouse,Kickoff and access provisioning,3.0,yes,
-2026-02-10,vela-media,Marketing Data Warehouse,Campaign spend ingestion pipeline,6.5,yes,
-2026-02-12,vela-media,Marketing Data Warehouse,Attribution model prototyping,7.0,yes,
-2026-02-17,vela-media,Marketing Data Warehouse,ROAS dashboard build,5.5,yes,
-2026-02-19,vela-media,Marketing Data Warehouse,Internal peer review,1.5,no,
-2026-02-24,vela-media,Marketing Data Warehouse,Automated refresh scheduling,3.0,yes,
-2026-02-04,northstar-mfg,Plant Efficiency Model,OEE metric discovery and mapping,5.0,yes,
-2026-02-11,northstar-mfg,Plant Efficiency Model,Downtime data ingestion,6.0,yes,
-2026-02-13,northstar-mfg,Plant Efficiency Model,Scrap-rate DAX measures,4.5,yes,
-2026-02-18,northstar-mfg,Plant Efficiency Model,Shift-level drilldown report,6.5,yes,
-2026-02-20,northstar-mfg,Plant Efficiency Model,Documentation and handoff prep,2.0,no,
-2026-02-25,northstar-mfg,Plant Efficiency Model,Forecasting model calibration,5.0,yes,
+2026-01-09,acme-robotics,Power BI Rollout,Discovery workshop and data source inventory,6.5,yes,INV-2026-001
+2026-01-14,acme-robotics,Power BI Rollout,Semantic model design and star schema build,4.0,yes,INV-2026-001
+2026-01-17,acme-robotics,Power BI Rollout,Internal QA and documentation,3.0,no,
+2026-01-19,acme-robotics,Power BI Rollout,DAX measure library and testing,4.5,yes,
+2026-01-21,acme-robotics,Power BI Rollout,Executive dashboard build,5.5,yes,
+2026-01-22,acme-robotics,Power BI Rollout,Row-level security configuration,2.5,yes,
+2026-01-27,acme-robotics,Power BI Rollout,Team knowledge-transfer session,3.5,no,
+2026-01-13,blue-harbor,Logistics Analytics,Requirements gathering session,8.0,yes,INV-2026-002
+2026-01-14,blue-harbor,Logistics Analytics,ETL pipeline design for shipment data,3.0,yes,INV-2026-002
+2026-01-17,blue-harbor,Logistics Analytics,Data quality checks and reconciliation,6.0,yes,
+2026-01-18,blue-harbor,Logistics Analytics,Internal peer review,5.0,no,
+2026-01-28,blue-harbor,Logistics Analytics,On-time-delivery KPI modeling,7.5,yes,
+2026-02-04,blue-harbor,Logistics Analytics,Carrier scorecard report build,3.0,yes,
+2026-02-03,vela-media,Marketing Data Warehouse,Kickoff and access provisioning,7.5,yes,
+2026-02-07,vela-media,Marketing Data Warehouse,Campaign spend ingestion pipeline,2.5,yes,
+2026-02-10,vela-media,Marketing Data Warehouse,Attribution model prototyping,7.0,yes,
+2026-02-15,vela-media,Marketing Data Warehouse,Internal peer review,6.0,no,
+2026-02-18,vela-media,Marketing Data Warehouse,ROAS dashboard build,2.0,yes,
+2026-02-25,vela-media,Marketing Data Warehouse,Funnel-stage conversion measures,4.5,yes,
+2026-02-04,northstar-mfg,Plant Efficiency Model,OEE metric discovery and mapping,2.0,yes,
+2026-02-06,northstar-mfg,Plant Efficiency Model,Downtime data ingestion,5.0,yes,
+2026-02-13,northstar-mfg,Plant Efficiency Model,Scrap-rate DAX measures,5.0,yes,
+2026-02-17,northstar-mfg,Plant Efficiency Model,Internal peer review,6.5,no,
+2026-02-24,northstar-mfg,Plant Efficiency Model,Shift-level drilldown report,2.5,yes,
+2026-02-25,northstar-mfg,Plant Efficiency Model,Sensor data integration,5.0,yes,

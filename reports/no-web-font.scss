@@ -1,9 +1,0 @@
-/*-- scss:defaults --*/
-// Suppress the web-font (Lato) fetch used by some Quarto themes (e.g. flatly).
-// Themes guard their web-font import with `@if $web-font-path { @import url(...) }`,
-// so setting the variable to false makes that network fetch disappear entirely.
-// This keeps renders fully offline and deterministic — useful on locked-down or
-// air-gapped machines where an external font fetch would emit a warning or stall.
-// Typography is unchanged: the theme's sans-serif stack falls back to Segoe UI /
-// system fonts, which is what renders in practice anyway.
-$web-font-path: false;

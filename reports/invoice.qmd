@@ -34,8 +34,19 @@ from pathlib import Path
 # Which draft to render? Either an explicit path (INVOICE_NOTE) or the newest
 # draft produced by `python -m src.invoice_draft` into the repo's out/ folder.
 # All drafts are synthetic Northwind demo invoices — no real client data.
-REPO = Path.cwd()
-OUT_DIR = Path(os.environ.get("INVOICE_OUT", REPO.parent / "out"))
+#
+# Resolve out/ relative to THIS report (reports/invoice.qmd lives one level below
+# the repo root) rather than the current working directory, so rendering works no
+# matter where quarto is invoked from. We anchor on the repo root, found by walking
+# up from cwd to the directory that holds pyproject.toml.
+def _repo_root(start: Path) -> Path:
+    for d in (start, *start.parents):
+        if (d / "pyproject.toml").exists():
+            return d
+    return start  # fall back to cwd if no marker is found
+
+REPO = _repo_root(Path.cwd().resolve())
+OUT_DIR = Path(os.environ.get("INVOICE_OUT", REPO / "out"))
 
 sel = os.environ.get("INVOICE_NOTE")
 if sel:
