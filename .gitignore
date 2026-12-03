@@ -7,3 +7,7 @@ out/
 *.egg-info/
 build/
 dist/
+
+# Local development tool configuration
+/CLAUDE.md
+/.claude/
