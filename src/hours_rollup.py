@@ -1,6 +1,6 @@
 """Roll up the consulting hours ledger by client — deterministically.
 
-No LLM, no fabrication: this only sums the rows already in ``hours_log.csv``.
+This sums the existing rows in ``hours_log.csv``.
 For each client it reports total logged hours, billable hours, and *unbilled*
 hours (billable rows that carry no invoice number yet — i.e. money on the table).
 
